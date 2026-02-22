@@ -1,0 +1,324 @@
+/* ===========================
+   PokeScreen — Styles
+   =========================== */
+
+:root{
+  /* Paleta */
+  --gray-900:#0f1115;
+  --gray-800:#171a20;
+  --gray-700:#1f2430;
+  --gray-600:#2b3142;
+  --gray-500:#3a4257;
+  --gray-400:#515a74;
+  --gray-300:#707a98;
+  --gray-200:#9aa3bd;
+  --gray-100:#cfd4e6;
+  --gray-050:#e9edf7;
+
+  --poke-red:#e3350d;
+  --poke-black:#1a1a1a;
+  --poke-white:#ffffff;
+  --poke-yellow:#ffcb05;
+  --poke-blue:#2a75bb;
+
+  /* UI */
+  --radius-xl:18px;
+  --radius-lg:14px;
+  --radius-md:10px;
+  --radius-sm:8px;
+
+  --shadow-1: 0 8px 24px rgba(0,0,0,.25);
+  --shadow-2: 0 12px 30px rgba(0,0,0,.35);
+
+  --font-title: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  height:100%;
+  background: linear-gradient(180deg, var(--gray-800), var(--gray-700));
+  color: var(--poke-white);
+}
+
+body{
+  margin:0;
+  font-family: var(--font-body);
+  line-height:1.5;
+}
+
+/* ===== Header ===== */
+header{
+  position: sticky;
+  top:0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(23,26,32,.85), rgba(23,26,32,.65));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  justify-content: space-between; /* logo a la izq, botones a la der */
+}
+
+header .logo-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 14px 20px 8px;
+  justify-content: left;
+  align-items:flex-start;
+}
+
+header .logo-header img{
+  height:100px;
+  width:auto;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.35));
+    border-radius: 20px;
+  justify-content: left;
+  align-items:flex-start;
+}
+
+/* Navegación regiones */
+header nav{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+}
+
+nav .botones {
+  display:flex;
+  gap:12px;
+  padding: 8px 20px 16px;
+  flex-wrap: wrap;
+    justify-content: center;
+  align-items: center;
+}
+
+header nav .botones button{
+  appearance:none;
+  border:none;
+  padding:10px 16px;
+  font-weight:700;
+  font-family: var(--font-title);
+  letter-spacing:.2px;
+  color: var(--poke-white);
+  background:
+    linear-gradient(180deg, var(--gray-600), var(--gray-500));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 0 var(--poke-yellow);
+  transition: transform .18s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  cursor:pointer;
+
+}
+
+header nav button:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  background: linear-gradient(180deg, var(--gray-500), var(--gray-400));
+}
+
+header nav button:active{
+  transform: translateY(0);
+}
+
+header nav button.is-active{
+  color: var(--poke-black);
+  background: linear-gradient(180deg, var(--poke-yellow), #ffd84d);
+  border-color: #ffd84d;
+  box-shadow: 0 10px 18px rgba(255,203,5,.25);
+}
+
+/* ===== Main ===== */
+main{
+  max-width: 1100px;
+  margin: 20px auto 50px;
+  padding: 0 20px;
+}
+
+h1{
+  margin: 4px 0 8px;
+  font-family: var(--font-title);
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-size: clamp(28px, 5vw, 44px);
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
+
+h1::before{
+  content:"";
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background: radial-gradient(circle at 50% 35%, var(--poke-white) 0 40%, var(--poke-red) 40% 100%);
+  box-shadow: 0 0 0 3px var(--poke-black), 0 0 0 6px var(--poke-white);
+}
+
+/* Contenedor principal */
+.contenido{
+  background: linear-gradient(180deg, rgba(58,66,87,.35), rgba(31,36,48,.55));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-1);
+  padding: 22px;
+}
+
+/* Cabecera nombre + imagen */
+.imagenNombre{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 24px;
+  align-items:center;
+}
+
+#nombrePokemon{
+  margin:0;
+  font-family: var(--font-title);
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight:800;
+  color: var(--poke-white);
+  text-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+
+.imagenPokemon{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-height: 220px;
+}
+
+.imagenPokemon img{
+  width:min(100%, 320px);
+  height:auto;
+  transform: translateY(0);
+  transition: transform .35s ease;
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,.35));
+    justify-content:center;
+  align-items:center;
+}
+.imagenPokemon:hover img{
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Sección info */
+.seccionInfoPokemon{
+  margin-top: 22px;
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cabeceraInfo{
+  font-family: var(--font-title);
+  font-weight:800;
+  letter-spacing:.3px;
+  color: var(--poke-white);
+  background:
+    linear-gradient(180deg, var(--poke-red), #c42b0b);
+  border: 1px solid #e86a4f;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 10px 12px;
+  text-transform: uppercase;
+  font-size: 12.5px;
+}
+
+.cuerpoInfo, .movimientos{
+  background: linear-gradient(180deg, var(--poke-black), #22252e);
+  color: var(--poke-white);
+  border: 1px solid rgba(255,255,255,.08);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding: 12px;
+  min-height: 64px;
+}
+
+/* Badges de tipos — rojo/blanco/negro con acentos azul/amarillo */
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  margin:4px 6px 0 0;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.2px;
+  border:1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, var(--gray-500), var(--gray-400));
+  color: var(--poke-white);
+  transition: transform .18s ease, box-shadow .25s ease;
+}
+.badge:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0,0,0,.35);
+}
+
+/* Movimientos (scroll suave) */
+.movimientos{
+  max-height: 180px;
+  overflow:auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--poke-blue) transparent;
+}
+.movimientos::-webkit-scrollbar{ height:8px; width:8px; }
+.movimientos::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg, var(--poke-blue), var(--poke-yellow));
+  border-radius:999px;
+}
+
+
+#nombrePokemon {
+  text-align: center;
+}
+
+
+/* Footer */
+footer{
+  text-align:center;
+  color: var(--gray-100);
+  padding: 36px 16px 48px;
+  opacity:.9;
+}
+
+/* Botón primario reutilizable (por si lo necesitas) */
+.btn{
+  appearance:none;
+  border:none;
+  padding:12px 18px;
+  border-radius: var(--radius-md);
+  font-weight:800;
+  font-family: var(--font-title);
+  color: var(--poke-black);
+  background: linear-gradient(180deg, var(--poke-yellow), #ffd84d);
+  border:1px solid #ffd84d;
+  box-shadow: 0 10px 18px rgba(255,203,5,.25);
+  transition: transform .18s ease, box-shadow .25s ease, filter .25s ease;
+  cursor:pointer;
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+.btn:active{ transform: translateY(0); }
+
+/* Estados vacíos / placeholders */
+#nombrePokemon:empty::after{ content:"Selecciona un Pokémon…"; color: var(--gray-200); }
+#tipo:empty::after{ content:"—"; color: var(--gray-200); }
+#tamano:empty::after{ content:"—"; color: var(--gray-200); }
+#peso:empty::after{ content:"—"; color: var(--gray-200); }
+#movimientos:empty::after{ content:"Aún no hay movimientos cargados."; color: var(--gray-200); }
+
+/* Responsive */
+@media (max-width: 920px){
+  .imagenNombre{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px){
+  .seccionInfoPokemon{ grid-template-columns: 1fr 1fr; }
+  header nav{ gap:8px; }
+  header nav button{ padding:9px 12px; }
+}

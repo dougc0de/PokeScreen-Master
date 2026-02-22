@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <title>PokeScreen</title>
+</head>
+<body>
+    
+    <header>
+        <nav>
+        <div class="logo-header">
+            <img src="./resources/Pokemon -Proyect Screen.png" alt="Logo-PokeScreen">
+        </div><!--
+        <div class="botones">
+                <button>Kanto</button>
+                <button>Johto</button>
+                <button>Hoenm</button>
+                <button>Sinnoh</button>
+                <button>Teselia</button>
+            </div>-->
+        </nav>
+    </header>
+    <main>
+    <div>
+    <h1>
+        PokeScreen
+    </h1>
+    </div>
+
+    <form id="formulario">
+        <label for="pokemonbusqueda">Buscar Pokemon</label>
+        <input type="text" id="pokemonbusqueda" name="pokemonbusqueda">
+        <button id="btnBusqueda" type="submit">Enter</button>
+    </form>
+
+    <div class="contenido">
+        <div class="imagenNombre">
+            <div>
+                <h2 id="nombrePokemon">
+
+                </h2>
+            </div>
+            <div class="imagenPokemon">
+                <img id="imagenPokemon" src="" alt="">
+            </div>
+        <div>
+            <div id="seccionInfoPokemon" class="seccionInfoPokemon">
+                <div>
+                    <div class="cabeceraInfo">Tipo</div>
+                    <div class="cuerpoInfo"><h4 id="tipo"></h4></div>
+                </div>
+
+
+                <div>
+                    <div class="cabeceraInfo">Tamano</div>
+                    <div class="cuerpoInfo" ><h4 id="tamano"></h4></div>
+                </div>
+
+                <div>
+                    <div class="cabeceraInfo">Peso</div>
+                    <div class="cuerpoInfo"><h4 id="peso"></h4></div>
+                </div>
+
+                <div>
+                    <div class="cabeceraInfo">Movmientos</div>
+                    <ul id="movimientos" class="movimientos"></ul>
+                </div>
+            </div>
+        </div>
+        </div>
+
+
+    </div>
+    </main>
+    <footer>
+        Derechos Reservados 2025.
+    </footer>
+
+    
+    <script src="./js/script.js"></script>
+</body>
+</html>
